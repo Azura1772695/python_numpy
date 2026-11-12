@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# Supplied large files
+weights/image_encoder.npz
+assets/reference_outputs.npz
+
+# Generated outputs
+output_tokens.npz
+my_tokens.npz
