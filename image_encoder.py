@@ -158,6 +158,8 @@ class ImageEncoder:
         # Select CLS, apply post_norm, and project with self.projection.
         # [B,50,768] -> [B,768] -> [B,512]. visual.proj is already [in,out].
         # Name the projected array output. The final unit-vector helper is given.
-        raise NotImplementedError('TODO-06: CLS selection, post-Norm and projection')
+        cls = tokens[:, 0, :]
+        normalized = self.post_norm(cls)
+        output = normalized @ self.projection
 
         return unit_vector(output)
